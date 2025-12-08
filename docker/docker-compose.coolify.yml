@@ -4,9 +4,6 @@ services:
     ports:
       - "8011:80"
     environment:
-      # Prisma
-      - PRISMA_BINARY_PLATFORM=linux-musl-openssl-3.0.x
-
       # Postgres
       - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/usertour?schema=usertour&sslmode=prefer
       - DATABASE_DIRECT_URL=postgresql://postgres:postgres@postgres:5432/usertour?schema=usertour&sslmode=prefer
