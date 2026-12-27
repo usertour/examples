@@ -25,6 +25,9 @@ services:
       # App serve
       - APP_HOMEPAGE_URL=
 
+      # Local uploads use the file_storage volume unless S3 is configured.
+      - STORAGE_LOCAL_PATH=/app/storage
+
       # AWS S3
       - AWS_S3_REGION=
       - AWS_S3_ENDPOINT=
@@ -74,6 +77,8 @@ services:
 
       # Web api url
       - API_URL=
+    volumes:
+      - file_storage:/app/storage
     depends_on:
       postgres:
         condition: service_healthy
@@ -116,5 +121,6 @@ services:
     restart: always
 
 volumes:
+  file_storage:
   postgres_data:
   redis_data:
