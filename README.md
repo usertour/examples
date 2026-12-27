@@ -10,7 +10,7 @@ This repository serves as a collection of examples, configurations, and deployme
 
 ### Docker Compose Configuration for Coolify
 
-The `docker-compose.coolify.yml` file provides a complete Docker Compose configuration optimized for deployment on [Coolify](https://coolify.io), a self-hosted platform-as-a-service solution.
+The [`docker/docker-compose.coolify.yml`](docker/docker-compose.coolify.yml) file provides a complete Docker Compose configuration optimized for deployment on [Coolify](https://coolify.io), a self-hosted platform-as-a-service solution.
 
 #### Features
 
@@ -33,7 +33,7 @@ The configuration supports various authentication methods:
 - Google OAuth integration
 
 Additional features:
-- AWS S3 integration for file storage
+- Persistent local uploads in the `file_storage` volume or optional S3 storage
 - Stripe payment processing
 - Email service configuration
 - JWT token management
@@ -43,9 +43,11 @@ Additional features:
 ### Deploy with Coolify
 
 1. Clone this repository
-2. Use the `docker-compose.coolify.yml` file in your Coolify project
+2. Set the Docker Compose location to `/docker/docker-compose.coolify.yml` in your Coolify project
 3. Configure the environment variables as needed
 4. Deploy the stack
+
+If you already store uploads inside the app container, back them up **before redeploying**. Restore them to the `file_storage` volume mounted at `/app/storage`. See the [Coolify deployment guide](https://docs.usertour.io/open-source/coolify-deployment) for details.
 
 ### Local Development
 
@@ -57,7 +59,7 @@ git clone <repository-url>
 cd examples
 
 # Deploy with Docker Compose
-docker-compose -f docker-compose.coolify.yml up -d
+docker compose -f docker/docker-compose.coolify.yml up -d
 ```
 
 ## Environment Variables
@@ -66,7 +68,7 @@ The configuration includes comprehensive environment variable setup for:
 
 - Database connections
 - Authentication providers
-- File storage (AWS S3)
+- File storage (local disk or S3)
 - Payment processing (Stripe)
 - Email services
 - Security settings
